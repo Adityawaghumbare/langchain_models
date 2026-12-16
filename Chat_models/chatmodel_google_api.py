@@ -12,7 +12,7 @@ model = ChatGoogleGenerativeAI(
 
 # Send prompt
 response = model.invoke(
-    "What is the capital of India? Answer in one sentence."
+    "What is the capital of Maharashtra? Answer in one sentence."
 )
 
 # Print output
