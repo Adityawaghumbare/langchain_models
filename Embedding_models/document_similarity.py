@@ -23,4 +23,14 @@ query ="Tell me about MS Dhoni"
 doc_embedding = embedding.embed_documents(documents)
 query_embedding = embedding.embed_query(query)
 
-print(cosine_similarity([query_embedding],doc_embedding))
+scores = cosine_similarity([query_embedding], doc_embedding)
+
+max_score = 0
+best_document = ""
+
+for i in range(len(scores[0])):
+    if scores[0][i] > max_score:
+        max_score = scores[0][i]
+        best_document = documents[i]
+
+print("Fetched Document:", best_document)
